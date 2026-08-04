@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using KnowledgeAssistant.Application.Documents;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace KnowledgeAssistant.Application;
 
@@ -7,7 +8,8 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(
         this IServiceCollection services)
     {
-        // Application services will be registered here later.
+        services.AddScoped<DocumentService>();
+
         return services;
     }
 }
