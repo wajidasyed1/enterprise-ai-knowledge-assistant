@@ -1,0 +1,17 @@
+﻿using KnowledgeAssistant.Domain.Documents;
+
+namespace KnowledgeAssistant.Application.Documents;
+
+public interface IDocumentRepository
+{
+    Task AddAsync(
+        Document document,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Document>> GetAllAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<Document?> GetByIdAsync(
+        Guid id,
+        CancellationToken cancellationToken = default);
+}
