@@ -36,6 +36,12 @@ public sealed class DocumentConfiguration :
         builder.Property(document => document.UploadedAtUtc)
             .IsRequired();
 
+        builder.Property(document => document.StoragePath)
+            .HasMaxLength(500);
+
+        builder.Property(document => document.ExtractedText)
+            .HasColumnType("nvarchar(max)");
+
         builder.Property(document => document.ProcessedAtUtc);
 
         builder.Property(document => document.FailureReason)
