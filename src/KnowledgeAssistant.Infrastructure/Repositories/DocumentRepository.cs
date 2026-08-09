@@ -46,4 +46,13 @@ public sealed class DocumentRepository : IDocumentRepository
                 document => document.Id == id,
                 cancellationToken);
     }
+    public async Task UpdateAsync(
+    Document document,
+    CancellationToken cancellationToken = default)
+    {
+        _dbContext.Documents.Update(document);
+
+        await _dbContext.SaveChangesAsync(
+            cancellationToken);
+    }
 }

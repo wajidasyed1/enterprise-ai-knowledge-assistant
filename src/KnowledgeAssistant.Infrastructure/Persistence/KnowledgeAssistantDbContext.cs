@@ -11,6 +11,9 @@ public sealed class KnowledgeAssistantDbContext : DbContext
     {
     }
 
+    public DbSet<DocumentChunk> DocumentChunks =>
+    Set<DocumentChunk>();
+
     public DbSet<Document> Documents => Set<Document>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

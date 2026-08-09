@@ -4,6 +4,7 @@ public enum DocumentStatus
 {
     Uploaded = 1,
     Processing = 2,
-    Indexed = 3,
-    Failed = 4
+    TextExtracted = 3,
+    Indexed = 4,
+    Failed = 5
 }

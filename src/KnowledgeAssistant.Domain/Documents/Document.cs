@@ -67,6 +67,10 @@ public sealed class Document
 
     public string? FailureReason { get; private set; }
 
+    public string? StoragePath { get; private set; }
+
+    public string? ExtractedText { get; private set; }
+
     public void MarkAsProcessing()
     {
         Status = DocumentStatus.Processing;
@@ -92,5 +96,32 @@ public sealed class Document
         Status = DocumentStatus.Failed;
         FailureReason = reason.Trim();
         ProcessedAtUtc = DateTime.UtcNow;
+    }
+
+    public void MarkTextAsExtracted(string extractedText)
+    {
+        if (string.IsNullOrWhiteSpace(extractedText))
+        {
+            throw new ArgumentException(
+                "Extracted text is required.",
+                nameof(extractedText));
+        }
+
+        ExtractedText = extractedText.Trim();
+        Status = DocumentStatus.TextExtracted;
+        ProcessedAtUtc = DateTime.UtcNow;
+        FailureReason = null;
+    }
+
+    public void SetStoragePath(string storagePath)
+    {
+        if (string.IsNullOrWhiteSpace(storagePath))
+        {
+            throw new ArgumentException(
+                "Storage path is required.",
+                nameof(storagePath));
+        }
+
+        StoragePath = storagePath.Trim();
     }
 }
